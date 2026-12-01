@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "jp.getowlly/owlly",
+  "description": "AI Search Visibility Monitoring (AEO / GEO / LLMO) — query brand mentions, citation gaps, hallucinations & diagnose HTML across ChatGPT, Perplexity, Gemini & Claude.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/owlly-ai/owlly-mcp",
+    "source": "github"
+  },
+  "version_detail": {
+    "version": "0.7.0"
+  },
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://app.getowlly.jp/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Workspace Bearer token (`Bearer owlly_sk_...`) created in Owlly Settings -> API & MCP",
+          "is_required": true,
+          "is_secret": true
+        },
+        {
+          "name": "Accept-Language",
+          "description": "Optional response locale (`ja`, `en`, `zh-CN`, `zh-TW`, or `ko`)",
+          "is_required": false,
+          "is_secret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "owlly-mcp",
+  "version": "0.7.0",
+  "description": "Official Model Context Protocol (MCP) server & stdio bridge for Owlly — AI Search Visibility Monitoring (AEO / GEO / LLMO) across ChatGPT, Perplexity, Gemini & Claude.",
+  "type": "module",
+  "bin": {
+    "owlly-mcp": "./bin/owlly-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/owlly-mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "aeo",
+    "geo",
+    "llmo",
+    "ai-search",
+    "seo",
+    "owlly"
+  ],
+  "homepage": "https://docs.getowlly.jp/en/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/owlly-ai/owlly-mcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

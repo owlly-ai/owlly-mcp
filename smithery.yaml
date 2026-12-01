@@ -1,0 +1,29 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - owllyApiKey
+    properties:
+      owllyApiKey:
+        type: string
+        description: Workspace API token (owlly_sk_...) from Owlly Settings -> API & MCP
+      owllyApiUrl:
+        type: string
+        default: https://app.getowlly.jp
+        description: Owlly server URL
+      owllyLocale:
+        type: string
+        default: en
+        enum: [ja, en, zh-CN, zh-TW, ko]
+        description: Preferred language for localized reports and diagnostics
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['./bin/owlly-mcp.mjs'],
+      env: {
+        OWLLY_API_KEY: config.owllyApiKey,
+        OWLLY_API_URL: config.owllyApiUrl || 'https://app.getowlly.jp',
+        OWLLY_LOCALE: config.owllyLocale || 'en'
+      }
+    })
