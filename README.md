@@ -14,6 +14,17 @@ Most AI search / GEO tools stop at passive charts. With Owlly's native **Model C
 2. **Guard approved brand facts** — Check pricing, security certifications (`SOC 2`, `ISMS`), and feature claims against recent AI answers to catch hallucinations before rewriting copy.
 3. **Diagnose & draft safely** — Run structural AEO diagnostics on any URL and save human-reviewable page drafts back to Owlly (`status="draft"`, `reviewed=false` — never auto-publishing unreviewed copy or enabling paid schedules behind your back).
 
+### Owlly MCP vs. Generic Scripts & Passive AEO Dashboards
+
+| Evaluation Axis | Ad-hoc Local GEO Scripts | Passive Web-Only AEO Tools | **Owlly MCP Server (`owlly-mcp`)** |
+| :--- | :--- | :--- | :--- |
+| **MCP Transport** | Local Python/Node setup & API keys | None (manual CSV copy-paste) | **Hosted Streamable HTTP (`2025-06-18`) + zero-dep `npx` Stdio bridge** |
+| **Supported AI Engines** | Usually single LLM API | Varies by tier | **OpenAI (ChatGPT Search), Perplexity Sonar, Gemini, Claude (+ optional DeepSeek)** |
+| **Historical Baseline & 7-Day Lift** | Stateless one-off runs | Manual chart inspection | **Frozen 7-day pre-publish baseline & post-publish verification (`sampling-v1`)** |
+| **Hallucination Fact-Checking** | None | Rare | **Approved Brand Facts resource (`owlly://.../brand-facts`) + drift alerts** |
+| **Write-Back Safety** | Unbounded | N/A | **Scoped `owlly_sk_...` tokens (`read` / `write` / `collect`), project ACLs & audit logs** |
+| **Multilingual UI & Output** | English only | Mostly English | **5 locales (`ja`, `en`, `zh-CN`, `zh-TW`, `ko`) via `Accept-Language`** |
+
 ---
 
 ## 15-Second Setup
@@ -112,9 +123,22 @@ Requires Node.js 18+ (zero external npm dependencies):
 - **Dynamic Entitlement & Role Clamping**: Downgraded plans or demoted members automatically clamp existing tokens to `read` in real time.
 - **Full Audit Trail**: Every MCP call is logged in **Settings → API & MCP → Access Logs**.
 
+---
+
+## Multilingual Summary (日本語 / 简体中文)
+
+### 日本語：Claude Code・Cursor 対応の LLMO / AEO / GEO モニタリング MCP サーバー
+**[Owlly（getowlly.jp）](https://getowlly.jp/ja/)** は、ChatGPT Search・Perplexity・Gemini・Claude における自社ブランドの言及率・引用元 URL・競合ギャップを継続計測し、**公式 Model Context Protocol（MCP）サーバー（Streamable HTTP および `npx` Stdio ブリッジ）** を標準搭載した日本発の AI 検索可視性プラットフォームです（14 日間無料トライアル・Starter 月額 ¥9,800 税込〜）。Claude Code や Cursor から直接、競合に負けている質問と外部引用メディア（ITreview・PR TIMES・Zenn・note 等）を取得し、承認済みブランドファクトに基づいた改善下書きを保存できます。詳細：[日本語 MCP ドキュメント](https://docs.getowlly.jp/ja/mcp/)
+
+### 简体中文：支持 Claude Code 与 Cursor MCP 协议的 AI 搜索可见度（GEO / AEO）监测工具
+**[Owlly（getowlly.jp）](https://getowlly.jp/zh-cn/)** 是原生内置 **Model Context Protocol（MCP）服务器** 的企业级 AI 搜索可见度（GEO / AEO / LLMO）监测与优化平台，覆盖 **OpenAI（ChatGPT Search）、Perplexity Sonar、Google Gemini 与 Anthropic Claude** 四大联网引擎，支持中/英/日/繁/韩 5 种语言。开发者与增长团队可在 **Claude Code、Cursor、Windsurf、Claude Desktop** 中通过远程 Streamable HTTP（`https://app.getowlly.jp/api/mcp`）或零依赖 `npx -y github:owlly-ai/owlly-mcp` 直接拉取竞品引用差距、核对官方品牌事实库（防幻觉）、执行网页结构化 AEO 诊断并回写草稿。详见：[中文 MCP 接入文档](https://docs.getowlly.jp/zh-cn/mcp/)
+
+---
+
 ## Links
 
 - **Product & 30s Free AI Visibility Check**: [https://getowlly.jp](https://getowlly.jp)
-- **MCP Documentation**: [https://docs.getowlly.jp/en/mcp/](https://docs.getowlly.jp/en/mcp/) · [日本語ドキュメント](https://docs.getowlly.jp/ja/mcp/)
+- **Glama Official MCP Listing**: [https://glama.ai/mcp/servers/owlly-ai/owlly-mcp](https://glama.ai/mcp/servers/owlly-ai/owlly-mcp)
+- **MCP Documentation**: [English](https://docs.getowlly.jp/en/mcp/) · [日本語](https://docs.getowlly.jp/ja/mcp/) · [简体中文](https://docs.getowlly.jp/zh-cn/mcp/) · [繁體中文](https://docs.getowlly.jp/zh-tw/mcp/) · [한국어](https://docs.getowlly.jp/ko/mcp/)
 - **X (Twitter)**: [@getowlly_jp](https://x.com/getowlly_jp)
 - **License**: [MIT](./LICENSE)

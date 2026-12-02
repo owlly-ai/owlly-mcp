@@ -1,7 +1,7 @@
 {
   "name": "owlly-mcp",
-  "version": "0.7.0",
-  "description": "Official Model Context Protocol (MCP) server & stdio bridge for Owlly — AI Search Visibility Monitoring (AEO / GEO / LLMO) across ChatGPT, Perplexity, Gemini & Claude.",
+  "version": "0.8.0",
+  "description": "Official Model Context Protocol (MCP) server & stdio bridge for Owlly — AI Search Visibility Monitoring (AEO / GEO / LLMO) for Claude Code, Cursor, Windsurf & Claude Desktop across ChatGPT, Perplexity, Gemini & Claude.",
   "type": "module",
   "bin": {
     "owlly-mcp": "./bin/owlly-mcp.mjs"
@@ -18,6 +18,14 @@
     "geo",
     "llmo",
     "ai-search",
+    "ai-visibility",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "claude-desktop",
+    "perplexity",
+    "chatgpt",
+    "gemini",
     "seo",
     "owlly"
   ],
